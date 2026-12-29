@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+README.md
+render.yaml
+Dockerfile
+.dockerignore
+database/
+schema.sql
+*.log
+*.bak
+tmp/

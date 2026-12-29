@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: online-magazine-management-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /health.php
+    autoDeploy: true
+    envVars:
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: API_TOKEN
+        sync: false
+      - key: CF_D1_DATABASE_ID
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
