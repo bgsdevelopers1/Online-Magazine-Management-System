@@ -1,9 +1,22 @@
 <?php
-require_once __DIR__ . '/includes/env.php';
-require_once __DIR__ . '/includes/D1Client.php';
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+
+$envFile = __DIR__ . '/includes/env.php';
+$clientFile = __DIR__ . '/includes/D1Client.php';
+
+if (!is_file($envFile) || !is_file($clientFile)) {
+    http_response_code(500);
+    echo json_encode(array(
+        'status' => 'error',
+        'database' => 'missing_includes',
+        'message' => 'Required includes/ files are missing on the server.',
+    ));
+    exit;
+}
+
+require_once $envFile;
+require_once $clientFile;
 
 $client = new D1Client();
 if (!$client->isConfigured()) {
